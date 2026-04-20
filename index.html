@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+   <body>
+  <div class="app">
+    <h1>Notes App</h1>
+
+    <div class="top-box">
+      <input type="text" id="noteInput" placeholder="Write a note" />
+      <button id="addBtn">Add</button>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn">Save</button>
+      <button id="clearBtn">Clear storage</button>
+    </div>
+
+    <ul id="noteList"></ul>
+  </div>
+
+    <script>
+      const ul = document.getElementById("noteList");
+      const addbtn = document.getElementById("addBtn");
+      const savebtn = document.getElementById("saveBtn");
+      const clearbtn = document.getElementById("clearBtn");
+      function noteInsertion() {
+        if (!ul.children.length) {
+          let data = JSON.parse(localStorage.getItem("Notes"));
+          if (data){ let box = document.createDocumentFragment();
+          for (let v of data) {
+            let li = document.createElement("li");
+            let btn = document.createElement("button");
+            btn.classList.toggle("delete");
+            btn.textContent = "Delete";
+            li.setAttribute("data-id", v.id);
+            li.setAttribute("data-text", v.text);
+            li.textContent = v.text;
+            li.appendChild(btn)
+            box.appendChild(li);
+          }
+          ul.appendChild(box);}
+         
+        }
+      }
+      noteInsertion();
+      function saveNotes() {
+        const lis = document.getElementById("noteList").children;
+        let data = [];
+        for (let li of lis) {
+          data.push(
+            { id: li.dataset.id, text: li.dataset.text }
+          );
+        }
+        localStorage.setItem("Notes", JSON.stringify(data));
+      }
+      function addNote(text) {
+        let li = document.createElement("li");
+        li.textContent = text;
+        li.setAttribute("data-id", Date.now());
+        li.setAttribute("data-text", text);
+        let btn = document.createElement("button");
+        btn.classList.toggle("delete");
+        btn.textContent = "Delete";
+        li.appendChild(btn);
+        ul.appendChild(li);
+        saveNotes();
+      }
+      ul.addEventListener("click", (e) => {
+        if (e.target.classList.contains("delete")) {
+          ul.removeChild(e.target.closest("li"));
+          saveNotes();
+        }
+      });
+      clearbtn.addEventListener("click", () => {
+        localStorage.removeItem("Notes")
+        let l = ul.children.length;
+        for (let i = 0 ; i < l;i++) {
+          ul.removeChild(ul.firstElementChild);
+        }
+      });
+      addbtn.addEventListener("click", () => {
+        addNote(document.getElementById("noteInput").value);
+        document.getElementById("noteInput").value= "";
+      });
+      savebtn.addEventListener("click", () => {
+        saveNotes();
+      });
+    </script>
+  </body>
+</html>

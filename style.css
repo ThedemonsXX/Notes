@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #e2e8f0;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.app h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #f8fafc;
+}
+
+.top-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#noteInput {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  outline: none;
+  background: #1e293b;
+  color: white;
+  font-size: 15px;
+}
+
+#noteInput::placeholder {
+  color: #94a3b8;
+}
+
+#noteInput:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+#addBtn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+#saveBtn {
+  background: #22c55e;
+  color: white;
+}
+
+#clearBtn {
+  background: #ef4444;
+  color: white;
+}
+
+#addBtn:hover,
+#saveBtn:hover,
+#clearBtn:hover,
+.delete:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+#noteList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#noteList li {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  word-break: break-word;
+  color: #f8fafc;
+}
+
+.delete {
+  background: #f87171;
+  color: white;
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 18px;
+  }
+
+  .top-box,
+  .actions {
+    flex-direction: column;
+  }
+
+  button,
+  #noteInput {
+    width: 100%;
+  }
+
+  #noteList li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delete {
+    width: 100%;
+  }
+}
